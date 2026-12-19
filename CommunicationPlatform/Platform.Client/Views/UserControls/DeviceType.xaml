@@ -1,0 +1,301 @@
+﻿<UserControl
+    x:Class="Platform.Client.Views.UserControls.DeviceType"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:wpf="clr-namespace:Platform.Wpf;assembly=Platform.Wpf"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    mc:Ignorable="d">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <prism:InvokeCommandAction Command="{Binding LoadedCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+
+    <UserControl.Resources>
+        <Style x:Key="DeviceTypeCellTextStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+            <Setter Property="Foreground" Value="#616161" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid
+        Margin="16"
+        Background="#F3F5F9"
+        RowDefinitions="Auto,*,Auto">
+        <materialDesign:Card Padding="16" UniformCornerRadius="8">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <wpf:SearchTextBox
+                    Grid.Column="0"
+                    Width="220"
+                    Label="类型名称"
+                    Text="{Binding NameKeyword, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <StackPanel
+                    Grid.Column="2"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <Button
+                        Margin="4,0"
+                        Command="{Binding SearchCommand}"
+                        Style="{StaticResource MaterialDesignRaisedButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon
+                                Width="16"
+                                Height="16"
+                                Margin="0,0,6,0"
+                                VerticalAlignment="Center"
+                                Kind="Magnify" />
+                            <TextBlock VerticalAlignment="Center" Text="查询" />
+                        </StackPanel>
+                    </Button>
+                    <Button
+                        Margin="4,0"
+                        Command="{Binding ResetQueryCommand}"
+                        Style="{StaticResource MaterialDesignRaisedButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon
+                                Width="16"
+                                Height="16"
+                                Margin="0,0,6,0"
+                                VerticalAlignment="Center"
+                                Kind="Cached" />
+                            <TextBlock VerticalAlignment="Center" Text="重置" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </materialDesign:Card>
+
+        <wpf:DataGridCard
+            x:Name="DeviceCard"
+            Grid.Row="1"
+            Margin="0,12,0,0"
+            EmptyText="暂无数据，请调整查询条件或添加设备类型（新增 / 修改后点右上角保存）"
+            IsReadOnly="True"
+            ItemsSource="{Binding DeviceTypes}"
+            Pager="{Binding PagedDeviceTypes}"
+            SelectedItem="{Binding SelectedDeviceType, Mode=TwoWay}">
+            <wpf:DataGridCard.ToolbarLeft>
+                <StackPanel Orientation="Horizontal">
+                    <Button Command="{Binding AddCommand}" Style="{StaticResource MaterialDesignRaisedButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon
+                                Width="16"
+                                Height="16"
+                                Margin="0,0,6,0"
+                                VerticalAlignment="Center"
+                                Kind="Plus" />
+                            <TextBlock VerticalAlignment="Center" Text="添加类型" />
+                        </StackPanel>
+                    </Button>
+                    <Button
+                        Margin="8,0,0,0"
+                        Command="{Binding BatchDeleteCommand}"
+                        CommandParameter="{Binding SelectedItems, RelativeSource={RelativeSource AncestorType=wpf:DataGridCard}}"
+                        Style="{StaticResource MaterialDesignFlatButton}"
+                        ToolTip="删除勾选的类型">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon
+                                Width="16"
+                                Height="16"
+                                Margin="0,0,6,0"
+                                VerticalAlignment="Center"
+                                Foreground="#E53935"
+                                Kind="DeleteOutline" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Foreground="#E53935"
+                                Text="批量删除" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </wpf:DataGridCard.ToolbarLeft>
+            <wpf:DataGridCard.ToolbarRight>
+                <StackPanel Orientation="Horizontal">
+                    <Button
+                        Width="32"
+                        Height="32"
+                        Margin="4,0"
+                        Padding="0"
+                        Command="{Binding ExportCommand}"
+                        Style="{StaticResource MaterialDesignFlatButton}"
+                        ToolTip="导出设备类型">
+                        <materialDesign:PackIcon
+                            Width="16"
+                            Height="16"
+                            Kind="FileExport" />
+                    </Button>
+                    <Button
+                        Width="32"
+                        Height="32"
+                        Margin="4,0"
+                        Padding="0"
+                        Command="{Binding ImportCommand}"
+                        Style="{StaticResource MaterialDesignFlatButton}"
+                        ToolTip="导入设备类型">
+                        <materialDesign:PackIcon
+                            Width="16"
+                            Height="16"
+                            Kind="FileImport" />
+                    </Button>
+                    <Button
+                        Width="32"
+                        Height="32"
+                        Margin="4,0"
+                        Padding="0"
+                        Command="{Binding SaveCommand}"
+                        Style="{StaticResource MaterialDesignFlatButton}"
+                        ToolTip="保存">
+                        <materialDesign:PackIcon
+                            Width="16"
+                            Height="16"
+                            Kind="ContentSave" />
+                    </Button>
+                    <Button
+                        Width="32"
+                        Height="32"
+                        Margin="4,0"
+                        Padding="0"
+                        Command="{Binding RefreshCommand}"
+                        Style="{StaticResource MaterialDesignFlatButton}"
+                        ToolTip="刷新">
+                        <materialDesign:PackIcon
+                            Width="16"
+                            Height="16"
+                            Kind="Refresh" />
+                    </Button>
+                </StackPanel>
+            </wpf:DataGridCard.ToolbarRight>
+
+            <DataGridTextColumn
+                Width="1.2*"
+                MinWidth="120"
+                Binding="{Binding Name}"
+                Header="类型名称">
+                <DataGridTextColumn.ElementStyle>
+                    <Style BasedOn="{StaticResource DeviceTypeCellTextStyle}" TargetType="{x:Type TextBlock}">
+                        <Setter Property="FontWeight" Value="SemiBold" />
+                        <Setter Property="Foreground" Value="#212121" />
+                    </Style>
+                </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTextColumn
+                Width="*"
+                MinWidth="110"
+                Binding="{Binding Code}"
+                Header="类型编码">
+                <DataGridTextColumn.ElementStyle>
+                    <Style BasedOn="{StaticResource DeviceTypeCellTextStyle}" TargetType="{x:Type TextBlock}" />
+                </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTextColumn
+                Width="2*"
+                MinWidth="180"
+                Binding="{Binding Description}"
+                Header="描述">
+                <DataGridTextColumn.ElementStyle>
+                    <Style BasedOn="{StaticResource DeviceTypeCellTextStyle}" TargetType="{x:Type TextBlock}">
+                        <Setter Property="ToolTip" Value="{Binding Description}" />
+                    </Style>
+                </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTextColumn
+                Width="1.2*"
+                MinWidth="150"
+                Binding="{Binding UpdateTime, StringFormat={}{0:yyyy-MM-dd HH:mm}}"
+                Header="更新时间">
+                <DataGridTextColumn.ElementStyle>
+                    <Style BasedOn="{StaticResource DeviceTypeCellTextStyle}" TargetType="{x:Type TextBlock}" />
+                </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTemplateColumn
+                Width="110"
+                MinWidth="100"
+                Header="操作"
+                IsReadOnly="True">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                            <Button
+                                Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                CommandParameter="{Binding}"
+                                Style="{StaticResource MaterialDesignFlatButton}"
+                                ToolTip="编辑">
+                                <materialDesign:PackIcon
+                                    Width="16"
+                                    Height="16"
+                                    Foreground="#616161"
+                                    Kind="PencilOutline" />
+                            </Button>
+                            <Button
+                                Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                CommandParameter="{Binding}"
+                                Style="{StaticResource MaterialDesignFlatButton}"
+                                ToolTip="删除">
+                                <materialDesign:PackIcon
+                                    Width="16"
+                                    Height="16"
+                                    Foreground="#E53935"
+                                    Kind="DeleteOutline" />
+                            </Button>
+                        </StackPanel>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+        </wpf:DataGridCard>
+
+        <!--  底部状态：最后保存时间 + 未保存提示  -->
+        <Grid Grid.Row="2" Margin="4,8,4,0">
+            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                <TextBlock
+                    FontSize="12"
+                    Foreground="#757575"
+                    Text="{Binding LastSavedText}" />
+                <StackPanel
+                    Margin="16,0,0,0"
+                    Orientation="Horizontal"
+                    Visibility="{Binding HasUnsaved, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <materialDesign:PackIcon
+                        Width="14"
+                        Height="14"
+                        VerticalAlignment="Center"
+                        Foreground="#EF6C00"
+                        Kind="Alert" />
+                    <TextBlock
+                        Margin="4,0,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="12"
+                        Foreground="#EF6C00"
+                        Text="{Binding UnsavedText}" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!--  操作成功提示：主题紫底白字、内容居中  -->
+        <materialDesign:Snackbar
+            Grid.Row="1"
+            Margin="0,0,0,60"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            HorizontalContentAlignment="Center"
+            Background="{DynamicResource MaterialDesign.Brush.Primary}"
+            Foreground="{DynamicResource MaterialDesign.Brush.Primary.Foreground}"
+            MessageQueue="{Binding MessageQueue}">
+            <materialDesign:Snackbar.Resources>
+                <Style TargetType="{x:Type materialDesign:SnackbarMessage}">
+                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                    <Setter Property="HorizontalContentAlignment" Value="Center" />
+                </Style>
+            </materialDesign:Snackbar.Resources>
+        </materialDesign:Snackbar>
+    </Grid>
+</UserControl>

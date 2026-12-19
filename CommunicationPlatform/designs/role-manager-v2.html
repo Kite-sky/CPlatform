@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>角色管理 v2 - 设计稿</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="permission.css">
+</head>
+<body>
+<div class="topbar">
+    <div class="brand"><span class="app-icon"><svg class="ico"><use href="icons.svg#cog"/></svg></span><span class="title">通信平台</span></div>
+    <div class="sep"></div>
+    <div class="menu">
+        <div class="menu-item"><svg class="ico"><use href="icons.svg#home"/></svg>首页</div>
+        <div class="menu-item"><svg class="ico"><use href="icons.svg#chart"/></svg>实时监控</div>
+        <div class="menu-item"><svg class="ico"><use href="icons.svg#devices"/></svg>设备管理<svg class="ico caret" style="width:10px;height:10px"><use href="icons.svg#chevron-down"/></svg></div>
+        <div class="menu-item"><svg class="ico"><use href="icons.svg#tune"/></svg>信号管理<svg class="ico caret" style="width:10px;height:10px"><use href="icons.svg#chevron-down"/></svg></div>
+        <div class="menu-item active"><svg class="ico"><use href="icons.svg#cog"/></svg>系统设置<svg class="ico caret" style="width:10px;height:10px"><use href="icons.svg#chevron-down"/></svg></div>
+    </div>
+    <div class="topbar-right">
+        <div class="user-chip"><svg class="ico"><use href="icons.svg#user"/></svg>管理员 · admin<svg class="ico" style="width:10px;height:10px"><use href="icons.svg#chevron-down"/></svg></div>
+        <div class="win-ctrls">
+            <div class="win-btn"><svg class="ico"><use href="icons.svg#minimize"/></svg></div>
+            <div class="win-btn"><svg class="ico"><use href="icons.svg#maximize"/></svg></div>
+            <div class="win-btn close"><svg class="ico"><use href="icons.svg#x"/></svg></div>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+    <div style="font-size:12px;color:var(--text4);margin-bottom:10px">系统设置 / <span style="color:var(--text2)">角色管理</span></div>
+
+    <div class="grid-card">
+        <div class="grid-toolbar">
+            <div class="left">
+                <button class="btn btn-primary"><svg class="ico"><use href="icons.svg#plus"/></svg>新增角色</button>
+                <button class="btn btn-flat danger"><svg class="ico" style="color:var(--danger)"><use href="icons.svg#trash"/></svg><span style="color:var(--danger)">批量删除</span></button>
+            </div>
+            <div class="right">
+                <button class="icon-btn" title="保存"><svg class="ico"><use href="icons.svg#save"/></svg></button>
+                <button class="icon-btn" title="刷新"><svg class="ico"><use href="icons.svg#reset"/></svg></button>
+            </div>
+        </div>
+        <table class="grid role-table">
+            <thead>
+                <tr>
+                    <th class="col-check"><span class="cb checked"><svg class="ico"><use href="icons.svg#check"/></svg></span></th>
+                    <th>角色名称</th>
+                    <th>描述</th>
+                    <th style="width:90px">权限数</th>
+                    <th style="width:90px">用户数</th>
+                    <th style="width:80px">状态</th>
+                    <th class="col-action" style="width:180px">操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background:#FFFBF0">
+                    <td class="col-check"><span class="cb"><svg class="ico"><use href="icons.svg#check"/></svg></span></td>
+                    <td class="name-cell">自定义角色A <span class="tag" style="background:#FFF3E0;color:var(--orange)">未保存</span></td>
+                    <td class="desc-cell">自定义权限组合</td>
+                    <td>5 项</td>
+                    <td>0</td>
+                    <td><span class="tag green">启用</span></td>
+                    <td class="col-action">
+                        <button class="btn btn-flat" style="height:26px;padding:0 8px;font-size:12px;color:var(--primary)"><svg class="ico"><use href="icons.svg#shield"/></svg>编辑权限</button>
+                        <button class="icon-btn" title="编辑"><svg class="ico"><use href="icons.svg#pencil"/></svg></button>
+                        <button class="icon-btn" title="删除"><svg class="ico" style="color:var(--danger)"><use href="icons.svg#trash"/></svg></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-check"><span class="cb checked"><svg class="ico"><use href="icons.svg#check"/></svg></span></td>
+                    <td class="name-cell"><span class="role-badge">管理员</span></td>
+                    <td class="desc-cell">设备配置与系统管理</td>
+                    <td>8 项</td>
+                    <td>2</td>
+                    <td><span class="tag green">启用</span></td>
+                    <td class="col-action">
+                        <button class="btn btn-flat" style="height:26px;padding:0 8px;font-size:12px;color:var(--primary)"><svg class="ico"><use href="icons.svg#shield"/></svg>编辑权限</button>
+                        <button class="icon-btn" title="编辑"><svg class="ico"><use href="icons.svg#pencil"/></svg></button>
+                        <button class="icon-btn" title="删除"><svg class="ico" style="color:var(--danger)"><use href="icons.svg#trash"/></svg></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-check"><span class="cb"><svg class="ico"><use href="icons.svg#check"/></svg></span></td>
+                    <td class="name-cell"><span class="role-badge" style="background:#ECEFF1;color:#455A64">操作员</span></td>
+                    <td class="desc-cell">监控与数据查看</td>
+                    <td>3 项</td>
+                    <td>3</td>
+                    <td><span class="tag green">启用</span></td>
+                    <td class="col-action">
+                        <button class="btn btn-flat" style="height:26px;padding:0 8px;font-size:12px;color:var(--primary)"><svg class="ico"><use href="icons.svg#shield"/></svg>编辑权限</button>
+                        <button class="icon-btn" title="编辑"><svg class="ico"><use href="icons.svg#pencil"/></svg></button>
+                        <button class="icon-btn" title="删除"><svg class="ico" style="color:var(--danger)"><use href="icons.svg#trash"/></svg></button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="pager">
+            <span>共 3 条，每页 20 条</span>
+            <div class="pages">
+                <span class="page-btn"><svg class="ico" style="width:12px;height:12px"><use href="icons.svg#chevrons-left"/></svg></span>
+                <span class="page-btn"><svg class="ico" style="width:12px;height:12px"><use href="icons.svg#chevron-left"/></svg></span>
+                <span class="page-btn active">1</span>
+                <span class="page-btn"><svg class="ico" style="width:12px;height:12px"><use href="icons.svg#chevron-right"/></svg></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="unsaved-bar">
+        <span class="last-saved">最后保存 14:32:05</span>
+        <span class="unsaved"><svg class="ico"><use href="icons.svg#alert"/></svg>1 项未保存</span>
+    </div>
+</div>
+</body>
+</html>

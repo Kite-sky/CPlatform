@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/01 core/">
+    <Project Path="Platform.Core/Platform.Core.csproj" Id="f8b0118b-a79c-4a38-8ee8-15c08aef5e3b" />
+    <Project Path="Platform.Wpf/Platform.Wpf.csproj" Id="7371abf5-14bd-4060-bcf7-1355e9cd9c7b" />
+  </Folder>
+  <Folder Name="/02 shared/">
+    <Project Path="Platform.Model/Platform.Model.csproj" Id="75a115c4-9084-4194-bd9c-9d1e7fb5b6af" />
+    <Project Path="Platform.Shared/Platform.Shared.csproj" Id="0d43e989-f8a4-413b-839c-67f6b3946e2c" />
+  </Folder>
+  <Folder Name="/03 kernel/" />
+  <Folder Name="/04 protocol/">
+    <Project Path="Platform.Protocol/Platform.Protocol.csproj" Id="1dc142c1-d558-47c9-a825-e9dd6b1b4278" />
+  </Folder>
+  <Folder Name="/05 device/" />
+  <Folder Name="/06 plugin/" />
+  <Folder Name="/07 platform/" />
+  <Folder Name="/08 client/">
+    <Project Path="Platform.Client/Platform.Client.csproj" Id="292d6dd4-bb81-4c87-aa1b-fc5fbe2ae494" />
+    <Project Path="Platform.Server/Platform.Server.csproj" Id="86bee0d7-fc59-46a4-96fb-32e6d9e0e6de" />
+  </Folder>
+  <Folder Name="/09 module/">
+    <Project Path="Platform.DeviceModule/Platform.DeviceModule.csproj" Id="5b341b14-0167-4edf-bcd1-0abfeb47c198" />
+  </Folder>
+  <Folder Name="/10 test/">
+    <Project Path="ProtocolUnitTest/ProtocolUnitTest.csproj" Id="9f08b743-7ec7-4251-a6f0-17e72322afa4" />
+  </Folder>
+  <Folder Name="/解决方案项/">
+    <File Path="Directory.Build.props" />
+  </Folder>
+</Solution>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>用户管理 - 设计稿</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<!-- 顶部应用栏 -->
+<div class="topbar">
+    <div class="brand">
+        <span class="app-icon"><svg class="ico"><use href="icons.svg#cog"/></svg></span>
+        <span class="title">通信平台</span>
+    </div>
+    <div class="sep"></div>
+    <div class="menu">
+        <div class="menu-item"><svg class="ico"><use href="icons.svg#home"/></svg>首页</div>
+        <div class="menu-item"><svg class="ico"><use href="icons.svg#chart"/></svg>实时监控</div>
+        <div class="menu-item"><svg class="ico"><use href="icons.svg#devices"/></svg>设备管理<svg class="ico caret" style="width:10px;height:10px"><use href="icons.svg#chevron-down"/></svg></div>
+        <div class="menu-item"><svg class="ico"><use href="icons.svg#tune"/></svg>信号管理<svg class="ico caret" style="width:10px;height:10px"><use href="icons.svg#chevron-down"/></svg></div>
+        <div class="menu-item active"><svg class="ico"><use href="icons.svg#cog"/></svg>系统设置<svg class="ico caret" style="width:10px;height:10px"><use href="icons.svg#chevron-down"/></svg></div>
+    </div>
+    <div class="topbar-right">
+        <div class="user-chip"><svg class="ico"><use href="icons.svg#user"/></svg>管理员 · admin<svg class="ico" style="width:10px;height:10px"><use href="icons.svg#chevron-down"/></svg></div>
+        <div class="win-ctrls">
+            <div class="win-btn"><svg class="ico"><use href="icons.svg#minimize"/></svg></div>
+            <div class="win-btn"><svg class="ico"><use href="icons.svg#maximize"/></svg></div>
+            <div class="win-btn close"><svg class="ico"><use href="icons.svg#x"/></svg></div>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+    <!-- 面包屑 -->
+    <div style="font-size:12px;color:var(--text4);margin-bottom:10px">系统设置 / <span style="color:var(--text2)">用户管理</span></div>
+
+    <!-- 查询卡片 -->
+    <div class="card">
+        <div class="query-form">
+            <div class="field">
+                <label>用户名</label>
+                <input class="input" placeholder="请输入用户名" value="">
+            </div>
+            <div class="field">
+                <label>角色</label>
+                <select class="select"><option>全部</option><option>管理员</option><option>操作员</option></select>
+            </div>
+            <div class="field">
+                <label>状态</label>
+                <select class="select"><option>全部</option><option>启用</option><option>停用</option></select>
+            </div>
+            <div class="spacer"></div>
+            <button class="btn btn-primary"><svg class="ico"><use href="icons.svg#search"/></svg>查询</button>
+            <button class="btn btn-flat"><svg class="ico"><use href="icons.svg#reset"/></svg>重置</button>
+        </div>
+    </div>
+
+    <!-- 表格卡片 -->
+    <div class="grid-card">
+        <div class="grid-toolbar">
+            <div class="left">
+                <button class="btn btn-primary"><svg class="ico"><use href="icons.svg#plus"/></svg>添加用户</button>
+                <button class="btn btn-flat danger"><svg class="ico" style="color:var(--danger)"><use href="icons.svg#trash"/></svg><span style="color:var(--danger)">批量删除</span></button>
+            </div>
+            <div class="right">
+                <button class="icon-btn" title="导出"><svg class="ico"><use href="icons.svg#export"/></svg></button>
+                <button class="icon-btn" title="导入"><svg class="ico"><use href="icons.svg#import"/></svg></button>
+                <button class="icon-btn" title="保存"><svg class="ico"><use href="icons.svg#save"/></svg></button>
+                <button class="icon-btn" title="刷新"><svg class="ico"><use href="icons.svg#reset"/></svg></button>
+            </div>
+        </div>
+        <table class="grid">
+            <thead>
+                <tr>
+                    <th class="col-check"><span class="cb checked"><svg class="ico"><use href="icons.svg#check"/></svg></span></th>
+                    <th>用户名</th>
+                    <th>姓名</th>
+                    <th>角色</th>
+                    <th>状态</th>
+                    <th>邮箱</th>
+                    <th>手机号</th>
+                    <th>最后登录</th>
+                    <th>创建时间</th>
+                    <th class="col-action">操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background:#FFFBF0">
+                    <td class="col-check"><span class="cb"><svg class="ico"><use href="icons.svg#check"/></svg></span></td>
+                    <td>zhaoliu <span class="tag" style="background:#FFF3E0;color:var(--orange)">未保存</span></td>
+                    <td>赵六</td>
+                    <td>操作员</td>
+                    <td><span class="tag green">启用</span></td>
+                    <td>zhaoliu@platform.com</td>
+                    <td>13800004444</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td class="col-action">
+                        <button class="icon-btn" title="编辑"><svg class="ico"><use href="icons.svg#pencil"/></svg></button>
+                        <button class="icon-btn" title="重置密码"><svg class="ico"><use href="icons.svg#key"/></svg></button>
+                        <button class="icon-btn" title="删除"><svg class="ico" style="color:var(--danger)"><use href="icons.svg#trash"/></svg></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-check"><span class="cb checked"><svg class="ico"><use href="icons.svg#check"/></svg></span></td>
+                    <td>admin</td>
+                    <td>系统管理员</td>
+                    <td><span class="tag purple">管理员</span></td>
+                    <td><span class="tag green">启用</span></td>
+                    <td>admin@platform.com</td>
+                    <td>13800000000</td>
+                    <td>2026-12-06 09:12</td>
+                    <td>2026-01-01</td>
+                    <td class="col-action">
+                        <button class="icon-btn" title="编辑"><svg class="ico"><use href="icons.svg#pencil"/></svg></button>
+                        <button class="icon-btn" title="重置密码"><svg class="ico"><use href="icons.svg#key"/></svg></button>
+                        <button class="icon-btn" title="删除"><svg class="ico" style="color:var(--danger)"><use href="icons.svg#trash"/></svg></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-check"><span class="cb"><svg class="ico"><use href="icons.svg#check"/></svg></span></td>
+                    <td>zhangsan</td>
+                    <td>张三</td>
+                    <td>操作员</td>
+                    <td><span class="tag green">启用</span></td>
+                    <td>zhangsan@platform.com</td>
+                    <td>13800001111</td>
+                    <td>2026-12-05 18:30</td>
+                    <td>2026-03-15</td>
+                    <td class="col-action">
+                        <button class="icon-btn" title="编辑"><svg class="ico"><use href="icons.svg#pencil"/></svg></button>
+                        <button class="icon-btn" title="重置密码"><svg class="ico"><use href="icons.svg#key"/></svg></button>
+                        <button class="icon-btn" title="删除"><svg class="ico" style="color:var(--danger)"><use href="icons.svg#trash"/></svg></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-check"><span class="cb"><svg class="ico"><use href="icons.svg#check"/></svg></span></td>
+                    <td>lisi</td>
+                    <td>李四</td>
+                    <td>操作员</td>
+                    <td><span class="tag amber">停用</span></td>
+                    <td>lisi@platform.com</td>
+                    <td>13800002222</td>
+                    <td>-</td>
+                    <td>2026-04-02</td>
+                    <td class="col-action">
+                        <button class="icon-btn" title="编辑"><svg class="ico"><use href="icons.svg#pencil"/></svg></button>
+                        <button class="icon-btn" title="重置密码"><svg class="ico"><use href="icons.svg#key"/></svg></button>
+                        <button class="icon-btn" title="删除"><svg class="ico" style="color:var(--danger)"><use href="icons.svg#trash"/></svg></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-check"><span class="cb"><svg class="ico"><use href="icons.svg#check"/></svg></span></td>
+                    <td>wangwu</td>
+                    <td>王五</td>
+                    <td>操作员</td>
+                    <td><span class="tag green">启用</span></td>
+                    <td>wangwu@platform.com</td>
+                    <td>13800003333</td>
+                    <td>2026-12-06 08:05</td>
+                    <td>2026-05-20</td>
+                    <td class="col-action">
+                        <button class="icon-btn" title="编辑"><svg class="ico"><use href="icons.svg#pencil"/></svg></button>
+                        <button class="icon-btn" title="重置密码"><svg class="ico"><use href="icons.svg#key"/></svg></button>
+                        <button class="icon-btn" title="删除"><svg class="ico" style="color:var(--danger)"><use href="icons.svg#trash"/></svg></button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="pager">
+            <span>共 5 条，每页 20 条</span>
+            <div class="pages">
+                <span class="page-btn"><svg class="ico" style="width:12px;height:12px"><use href="icons.svg#chevrons-left"/></svg></span>
+                <span class="page-btn"><svg class="ico" style="width:12px;height:12px"><use href="icons.svg#chevron-left"/></svg></span>
+                <span class="page-btn active">1</span>
+                <span class="page-btn"><svg class="ico" style="width:12px;height:12px"><use href="icons.svg#chevron-right"/></svg></span>
+                <span class="page-btn"><svg class="ico" style="width:12px;height:12px"><use href="icons.svg#chevrons-right"/></svg></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部未保存状态栏 -->
+    <div class="unsaved-bar">
+        <span class="last-saved">最后保存 14:32:05</span>
+        <span class="unsaved"><svg class="ico"><use href="icons.svg#alert"/></svg>2 项未保存</span>
+    </div>
+</div>
+</body>
+</html>

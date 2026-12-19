@@ -1,0 +1,579 @@
+<UserControl
+    x:Class="Platform.Client.Views.UserControls.DevicesManager"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:conv="clr-namespace:Platform.Wpf.Converters;assembly=Platform.Wpf"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:local="clr-namespace:Platform.Client.Views.UserControls"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    xmlns:wpf="clr-namespace:Platform.Wpf;assembly=Platform.Wpf"
+    d:DesignHeight="768"
+    d:DesignWidth="1280"
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    mc:Ignorable="d">
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <prism:InvokeCommandAction Command="{Binding LoadedCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+
+    <UserControl.Resources>
+        <conv:EnumDescriptionConverter x:Key="EnumDescConverter" />
+        <SolidColorBrush x:Key="StatusAllBrush" Color="#673AB7" />
+        <SolidColorBrush x:Key="StatusOnlineBrush" Color="#4CAF50" />
+        <!--  在线绿  -->
+        <SolidColorBrush x:Key="StatusOfflineBrush" Color="#757575" />
+        <!--  离线灰  -->
+        <SolidColorBrush x:Key="StatusAlarmBrush" Color="#F44336" />
+        <!--  告警红  -->
+        <SolidColorBrush x:Key="StatusDisabledBrush" Color="#FF9800" />
+        <!--  停用橙  -->
+        <!--  状态快捷筛选 Chip 样式（选中色通过 Background 传入，各状态派生样式覆盖）  -->
+        <Style x:Key="StatusChipStyle" TargetType="RadioButton">
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border
+                            x:Name="ChipBorder"
+                            Padding="16,5"
+                            Background="White"
+                            BorderBrush="#E0E0E0"
+                            BorderThickness="1"
+                            CornerRadius="14"
+                            Cursor="Hand">
+                            <TextBlock
+                                x:Name="ChipText"
+                                HorizontalAlignment="Center"
+                                FontSize="13"
+                                Foreground="#616161"
+                                Text="{TemplateBinding Content}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="ChipBorder" Property="Background" Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}" />
+                                <Setter TargetName="ChipBorder" Property="BorderBrush" Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}" />
+                                <Setter TargetName="ChipText" Property="Foreground" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!--  编辑态文本框：去掉默认外框，字号与行内文字一致  -->
+        <Style x:Key="CellEditTextBox" TargetType="{x:Type TextBox}">
+            <Setter Property="MinHeight" Value="28" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="#212121" />
+            <Setter Property="CaretBrush" Value="#673AB7" />
+            <Setter Property="SelectionBrush" Value="#B39DDB" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TextBox}">
+                        <ScrollViewer
+                            x:Name="PART_ContentHost"
+                            VerticalAlignment="Center"
+                            HorizontalScrollBarVisibility="Hidden"
+                            VerticalScrollBarVisibility="Hidden" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!--  编辑态下拉框：沿用 MaterialDesign 下拉样式，仅约束尺寸  -->
+        <Style
+            x:Key="CellEditComboBox"
+            BasedOn="{StaticResource MaterialDesignComboBox}"
+            TargetType="{x:Type ComboBox}">
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid
+        Margin="16"
+        Background="#F3F5F9"
+        RowDefinitions="Auto,*,Auto">
+        <!--  查询过滤卡片  -->
+        <materialDesign:Card Padding="16" UniformCornerRadius="8">
+            <Grid RowDefinitions="Auto,Auto">
+                <!--  第一行：筛选条件 + 查询/重置  -->
+                <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto">
+                    <wpf:SearchTextBox
+                        Grid.Column="0"
+                        Width="220"
+                        Label="设备名称"
+                        Text="{Binding DeviceQuery.Name}" />
+                    <ComboBox
+                        Grid.Column="1"
+                        Width="220"
+                        Height="32"
+                        Margin="8,0"
+                        VerticalAlignment="Center"
+                        materialDesign:HintAssist.Hint="请选择设备类型"
+                        materialDesign:HintAssist.IsFloating="False"
+                        DisplayMemberPath="Name"
+                        FontSize="13"
+                        ItemsSource="{Binding DeviceQuery.DeviceItems}"
+                        SelectedValue="{Binding DeviceQuery.DeviceType}"
+                        SelectedValuePath="Value" />
+                    <ComboBox
+                        Grid.Column="2"
+                        Width="220"
+                        Height="32"
+                        Margin="8,0"
+                        VerticalAlignment="Center"
+                        materialDesign:HintAssist.Hint="请选择通信类型"
+                        materialDesign:HintAssist.IsFloating="False"
+                        DisplayMemberPath="Name"
+                        FontSize="13"
+                        ItemsSource="{Binding DeviceQuery.ProtocolItems}"
+                        SelectedValue="{Binding DeviceQuery.ProtocolType}"
+                        SelectedValuePath="Value" />
+                    <StackPanel Grid.Column="4" Orientation="Horizontal">
+                        <Button
+                            Margin="4,0"
+                            Command="{Binding SearchCommand}"
+                            CommandParameter="{Binding DeviceQuery}"
+                            Style="{StaticResource MaterialDesignRaisedButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon
+                                    Width="16"
+                                    Height="16"
+                                    Margin="0,0,6,0"
+                                    VerticalAlignment="Center"
+                                    Kind="Magnify" />
+                                <TextBlock VerticalAlignment="Center" Text="查询" />
+                            </StackPanel>
+                        </Button>
+                        <Button
+                            Margin="4,0"
+                            Command="{Binding ResetQueryCommand}"
+                            Style="{StaticResource MaterialDesignRaisedButton}">
+                            <StackPanel Orientation="Horizontal">
+                                <materialDesign:PackIcon
+                                    Width="16"
+                                    Height="16"
+                                    Margin="0,0,6,0"
+                                    VerticalAlignment="Center"
+                                    Kind="Cached" />
+                                <TextBlock VerticalAlignment="Center" Text="重置" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+                <!--  第二行：状态快捷筛选 + 时间范围  -->
+                <StackPanel
+                    Grid.Row="1"
+                    Margin="0,14,0,0"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal">
+                    <TextBlock
+                        Margin="0,0,12,0"
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="#424242"
+                        Text="状态：" />
+                    <!--  TODO: 待接入设备运行时状态后绑定筛选逻辑  -->
+                    <RadioButton
+                        Background="{StaticResource StatusAllBrush}"
+                        Content="全部"
+                        IsChecked="True"
+                        Style="{StaticResource StatusChipStyle}" />
+                    <RadioButton
+                        Background="{StaticResource StatusOnlineBrush}"
+                        Content="在线"
+                        Style="{StaticResource StatusChipStyle}" />
+                    <RadioButton
+                        Background="{StaticResource StatusOfflineBrush}"
+                        Content="离线"
+                        Style="{StaticResource StatusChipStyle}" />
+                    <RadioButton
+                        Background="{StaticResource StatusAlarmBrush}"
+                        Content="告警"
+                        Style="{StaticResource StatusChipStyle}" />
+                    <RadioButton
+                        Background="{StaticResource StatusDisabledBrush}"
+                        Content="停用"
+                        Style="{StaticResource StatusChipStyle}" />
+
+                    <Border
+                        Width="1"
+                        Height="20"
+                        Margin="16,0"
+                        Background="#E0E0E0" />
+
+                    <TextBlock
+                        Margin="0,0,12,0"
+                        VerticalAlignment="Center"
+                        FontSize="14"
+                        Foreground="#424242"
+                        Text="时间：" />
+                    <DatePicker
+                        Width="165"
+                        VerticalAlignment="Center"
+                        materialDesign:HintAssist.Hint="开始日期"
+                        SelectedDate="{Binding DeviceQuery.StartTime}"
+                        SelectedDateFormat="Short">
+                        <DatePicker.CalendarStyle>
+                            <Style BasedOn="{StaticResource {x:Type Calendar}}" TargetType="{x:Type Calendar}">
+                                <Setter Property="Language" Value="zh-CN" />
+                                <Setter Property="materialDesign:CalendarAssist.IsHeaderVisible" Value="False" />
+                            </Style>
+                        </DatePicker.CalendarStyle>
+                    </DatePicker>
+                    <TextBlock
+                        Margin="8,0"
+                        VerticalAlignment="Center"
+                        Foreground="#9E9E9E"
+                        Text="—" />
+                    <DatePicker
+                        Width="165"
+                        VerticalAlignment="Center"
+                        materialDesign:HintAssist.Hint="结束日期"
+                        SelectedDate="{Binding DeviceQuery.EndTime}"
+                        SelectedDateFormat="Short">
+                        <DatePicker.CalendarStyle>
+                            <Style BasedOn="{StaticResource {x:Type Calendar}}" TargetType="{x:Type Calendar}">
+                                <Setter Property="Language" Value="zh-CN" />
+                                <Setter Property="materialDesign:CalendarAssist.IsHeaderVisible" Value="False" />
+                            </Style>
+                        </DatePicker.CalendarStyle>
+                    </DatePicker>
+                </StackPanel>
+            </Grid>
+        </materialDesign:Card>
+
+        <!--  工具栏 + 设备表格卡片：工具栏插槽与业务列由页面填充，选择列由控件内置  -->
+        <wpf:DataGridCard
+            x:Name="DeviceCard"
+            Grid.Row="1"
+            Margin="0,12,0,0"
+            EmptyText="暂无数据，请调整查询条件或添加设备"
+            IsReadOnly="True"
+            ItemsSource="{Binding Devices}"
+            Pager="{Binding PagedDevices}"
+            SelectedItem="{Binding SelectedDevice, Mode=TwoWay}">
+            <wpf:DataGridCard.ToolbarLeft>
+                <StackPanel Orientation="Horizontal">
+                    <Button Command="{Binding AddCommand}" Style="{StaticResource MaterialDesignRaisedButton}">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon
+                                Width="16"
+                                Height="16"
+                                Margin="0,0,6,0"
+                                VerticalAlignment="Center"
+                                Kind="Plus" />
+                            <TextBlock VerticalAlignment="Center" Text="添加设备" />
+                        </StackPanel>
+                    </Button>
+                    <Button
+                        Margin="8,0,0,0"
+                        Command="{Binding BatchDeleteCommand}"
+                        CommandParameter="{Binding SelectedItems, RelativeSource={RelativeSource AncestorType=wpf:DataGridCard}}"
+                        Style="{StaticResource MaterialDesignFlatButton}"
+                        ToolTip="删除勾选的设备">
+                        <StackPanel Orientation="Horizontal">
+                            <materialDesign:PackIcon
+                                Width="16"
+                                Height="16"
+                                Margin="0,0,6,0"
+                                VerticalAlignment="Center"
+                                Foreground="#E53935"
+                                Kind="DeleteOutline" />
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                Foreground="#E53935"
+                                Text="批量删除" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </wpf:DataGridCard.ToolbarLeft>
+            <wpf:DataGridCard.ToolbarRight>
+                <StackPanel Orientation="Horizontal">
+                    <!--  TODO: 待 ViewModel 补充 ExportCommand  -->
+                    <Button
+                        Width="32"
+                        Height="32"
+                        Margin="4,0"
+                        Padding="0"
+                        Style="{StaticResource MaterialDesignFlatButton}"
+                        ToolTip="导出">
+                        <materialDesign:PackIcon
+                            Width="16"
+                            Height="16"
+                            Kind="FileExport" />
+                    </Button>
+                    <Button
+                        Width="32"
+                        Height="32"
+                        Margin="4,0"
+                        Padding="0"
+                        Command="{Binding ImportCommand}"
+                        Style="{StaticResource MaterialDesignFlatButton}"
+                        ToolTip="导入">
+                        <materialDesign:PackIcon
+                            Width="16"
+                            Height="16"
+                            Kind="FileImport" />
+                    </Button>
+                    <Button
+                        Width="32"
+                        Height="32"
+                        Margin="4,0"
+                        Padding="0"
+                        Command="{Binding SaveCommand}"
+                        Style="{StaticResource MaterialDesignFlatButton}"
+                        ToolTip="保存">
+                        <materialDesign:PackIcon
+                            Width="16"
+                            Height="16"
+                            Kind="ContentSave" />
+                    </Button>
+                    <Button
+                        Width="32"
+                        Height="32"
+                        Margin="4,0"
+                        Padding="0"
+                        Command="{Binding LoadedCommand}"
+                        Style="{StaticResource MaterialDesignFlatButton}"
+                        ToolTip="刷新">
+                        <materialDesign:PackIcon
+                            Width="16"
+                            Height="16"
+                            Kind="Refresh" />
+                    </Button>
+                </StackPanel>
+            </wpf:DataGridCard.ToolbarRight>
+
+            <DataGridTextColumn
+                Width="*"
+                MinWidth="100"
+                Binding="{Binding Name}"
+                Header="设备名称">
+                <DataGridTextColumn.ElementStyle>
+                    <Style TargetType="{x:Type TextBlock}">
+                        <Setter Property="HorizontalAlignment" Value="Center" />
+                        <Setter Property="TextAlignment" Value="Center" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                    </Style>
+                </DataGridTextColumn.ElementStyle>
+                <DataGridTextColumn.EditingElementStyle>
+                    <Style BasedOn="{StaticResource CellEditTextBox}" TargetType="{x:Type TextBox}" />
+                </DataGridTextColumn.EditingElementStyle>
+            </DataGridTextColumn>
+            <DataGridTemplateColumn
+                Width="*"
+                MinWidth="100"
+                Header="设备类型">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Text="{Binding DeviceType, Converter={StaticResource EnumDescConverter}}" />
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+                <DataGridTemplateColumn.CellEditingTemplate>
+                    <DataTemplate>
+                        <ComboBox
+                            DisplayMemberPath="Name"
+                            ItemsSource="{Binding DataContext.DeviceQuery.DeviceItems, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                            SelectedValue="{Binding DeviceType}"
+                            SelectedValuePath="Value"
+                            Style="{StaticResource CellEditComboBox}" />
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellEditingTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTemplateColumn
+                Width="*"
+                MinWidth="100"
+                Header="通信类型">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Text="{Binding ProtocolType, Converter={StaticResource EnumDescConverter}}" />
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+                <DataGridTemplateColumn.CellEditingTemplate>
+                    <DataTemplate>
+                        <ComboBox
+                            DisplayMemberPath="Name"
+                            ItemsSource="{Binding DataContext.DeviceQuery.ProtocolItems, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                            SelectedValue="{Binding ProtocolType}"
+                            SelectedValuePath="Value"
+                            Style="{StaticResource CellEditComboBox}" />
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellEditingTemplate>
+            </DataGridTemplateColumn>
+            <DataGridTextColumn
+                Width="*"
+                MinWidth="120"
+                Binding="{Binding IpAddress}"
+                Header="IP地址">
+                <DataGridTextColumn.ElementStyle>
+                    <Style TargetType="{x:Type TextBlock}">
+                        <Setter Property="HorizontalAlignment" Value="Center" />
+                        <Setter Property="TextAlignment" Value="Center" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                    </Style>
+                </DataGridTextColumn.ElementStyle>
+                <DataGridTextColumn.EditingElementStyle>
+                    <Style BasedOn="{StaticResource CellEditTextBox}" TargetType="{x:Type TextBox}" />
+                </DataGridTextColumn.EditingElementStyle>
+            </DataGridTextColumn>
+            <!--  TODO: Device 实体尚无 Status 属性，回退值仅供界面预览，待接入运行时状态  -->
+            <DataGridTemplateColumn
+                Width="100"
+                Header="状态"
+                IsReadOnly="True">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <Border
+                            Padding="14,4"
+                            HorizontalAlignment="Center"
+                            CornerRadius="10">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Background" Value="#9E9E9E" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Status, FallbackValue=离线}" Value="在线">
+                                            <Setter Property="Background" Value="#4CAF50" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Status, FallbackValue=离线}" Value="离线">
+                                            <Setter Property="Background" Value="#2196F3" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Status, FallbackValue=离线}" Value="告警">
+                                            <Setter Property="Background" Value="#FF9800" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="White"
+                                Text="{Binding Status, FallbackValue=离线}" />
+                        </Border>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+            <!--  TODO: 最后通信时间待运行时状态接入  -->
+            <DataGridTextColumn
+                Width="1.4*"
+                MinWidth="150"
+                Binding="{Binding LastCommunicationTime, FallbackValue=-, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}"
+                Header="更新时间"
+                IsReadOnly="True">
+                <DataGridTextColumn.ElementStyle>
+                    <Style TargetType="{x:Type TextBlock}">
+                        <Setter Property="HorizontalAlignment" Value="Center" />
+                        <Setter Property="TextAlignment" Value="Center" />
+                        <Setter Property="VerticalAlignment" Value="Center" />
+                    </Style>
+                </DataGridTextColumn.ElementStyle>
+            </DataGridTextColumn>
+            <DataGridTemplateColumn
+                Width="120"
+                Header="操作"
+                IsReadOnly="True">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                            <Button
+                                Command="{Binding DataContext.EditCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                CommandParameter="{Binding}"
+                                Style="{StaticResource MaterialDesignIconButton}"
+                                ToolTip="编辑">
+                                <materialDesign:PackIcon
+                                    Width="16"
+                                    Height="16"
+                                    Foreground="#616161"
+                                    Kind="Pencil" />
+                            </Button>
+                            <Button
+                                Command="{Binding DataContext.TestCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                CommandParameter="{Binding}"
+                                Style="{StaticResource MaterialDesignIconButton}"
+                                ToolTip="连接测试">
+                                <materialDesign:PackIcon
+                                    Width="16"
+                                    Height="16"
+                                    Foreground="#616161"
+                                    Kind="Wifi" />
+                            </Button>
+                            <Button
+                                Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                CommandParameter="{Binding}"
+                                Style="{StaticResource MaterialDesignIconButton}"
+                                ToolTip="删除">
+                                <materialDesign:PackIcon
+                                    Width="16"
+                                    Height="16"
+                                    Foreground="#E53935"
+                                    Kind="DeleteOutline" />
+                            </Button>
+                        </StackPanel>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+        </wpf:DataGridCard>
+
+        <!--  底部状态：最后保存时间 + 未保存提示（与信号配置页保持一致）  -->
+        <Grid Grid.Row="2" Margin="4,8,4,0">
+            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                <TextBlock
+                    FontSize="12"
+                    Foreground="#757575"
+                    Text="{Binding LastSavedText}" />
+                <StackPanel
+                    Margin="16,0,0,0"
+                    Orientation="Horizontal"
+                    Visibility="{Binding HasUnsaved, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <materialDesign:PackIcon
+                        Width="14"
+                        Height="14"
+                        VerticalAlignment="Center"
+                        Foreground="#EF6C00"
+                        Kind="Alert" />
+                    <TextBlock
+                        Margin="4,0,0,0"
+                        VerticalAlignment="Center"
+                        FontSize="12"
+                        Foreground="#EF6C00"
+                        Text="{Binding UnsavedText}" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!--  操作成功提示：主题紫底白字、内容居中  -->
+        <materialDesign:Snackbar
+            Grid.Row="1"
+            Margin="0,0,0,60"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Bottom"
+            HorizontalContentAlignment="Center"
+            Background="{DynamicResource MaterialDesign.Brush.Primary}"
+            Foreground="{DynamicResource MaterialDesign.Brush.Primary.Foreground}"
+            MessageQueue="{Binding MessageQueue}">
+            <materialDesign:Snackbar.Resources>
+                <Style TargetType="{x:Type materialDesign:SnackbarMessage}">
+                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                    <Setter Property="HorizontalContentAlignment" Value="Center" />
+                </Style>
+            </materialDesign:Snackbar.Resources>
+        </materialDesign:Snackbar>
+
+    </Grid>
+</UserControl>

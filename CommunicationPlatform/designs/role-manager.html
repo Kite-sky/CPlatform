@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>角色管理 - 设计稿</title>
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<div class="topbar">
+    <div class="brand">
+        <span class="app-icon"><svg class="ico"><use href="icons.svg#cog"/></svg></span>
+        <span class="title">通信平台</span>
+    </div>
+    <div class="sep"></div>
+    <div class="menu">
+        <div class="menu-item"><svg class="ico"><use href="icons.svg#home"/></svg>首页</div>
+        <div class="menu-item"><svg class="ico"><use href="icons.svg#chart"/></svg>实时监控</div>
+        <div class="menu-item"><svg class="ico"><use href="icons.svg#devices"/></svg>设备管理<svg class="ico caret" style="width:10px;height:10px"><use href="icons.svg#chevron-down"/></svg></div>
+        <div class="menu-item"><svg class="ico"><use href="icons.svg#tune"/></svg>信号管理<svg class="ico caret" style="width:10px;height:10px"><use href="icons.svg#chevron-down"/></svg></div>
+        <div class="menu-item active"><svg class="ico"><use href="icons.svg#cog"/></svg>系统设置<svg class="ico caret" style="width:10px;height:10px"><use href="icons.svg#chevron-down"/></svg></div>
+    </div>
+    <div class="topbar-right">
+        <div class="user-chip"><svg class="ico"><use href="icons.svg#user"/></svg>管理员 · admin<svg class="ico" style="width:10px;height:10px"><use href="icons.svg#chevron-down"/></svg></div>
+        <div class="win-ctrls">
+            <div class="win-btn"><svg class="ico"><use href="icons.svg#minimize"/></svg></div>
+            <div class="win-btn"><svg class="ico"><use href="icons.svg#maximize"/></svg></div>
+            <div class="win-btn close"><svg class="ico"><use href="icons.svg#x"/></svg></div>
+        </div>
+    </div>
+</div>
+
+<div class="content">
+    <div style="font-size:12px;color:var(--text4);margin-bottom:10px">系统设置 / <span style="color:var(--text2)">角色管理</span></div>
+
+    <div class="two-col">
+        <!-- 左：角色列表 -->
+        <div class="panel">
+            <div class="panel-head">
+                <h3>角色</h3>
+                <button class="btn btn-primary" style="height:28px;padding:0 10px;font-size:12px"><svg class="ico"><use href="icons.svg#plus"/></svg>新增</button>
+            </div>
+            <div class="role-list">
+                <div class="role-item selected">
+                    <div class="role-ico"><svg class="ico"><use href="icons.svg#shield"/></svg></div>
+                    <div class="role-meta">
+                        <div class="role-name">管理员</div>
+                        <div class="role-desc">设备配置与系统管理</div>
+                    </div>
+                    <span class="role-count">8 项</span>
+                </div>
+                <div class="role-item">
+                    <div class="role-ico" style="color:#455A64;background:#ECEFF1"><svg class="ico"><use href="icons.svg#monitor"/></svg></div>
+                    <div class="role-meta">
+                        <div class="role-name">操作员</div>
+                        <div class="role-desc">监控与数据查看</div>
+                    </div>
+                    <span class="role-count">3 项</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右：角色详情 + 权限分配 -->
+        <div class="panel">
+            <div class="panel-head">
+                <h3>编辑角色：管理员</h3>
+                <span style="font-size:12px;color:var(--text4)">系统预置角色，可调整权限</span>
+            </div>
+
+            <!-- 基本信息 -->
+            <div class="form-grid">
+                <div class="form-field">
+                    <label>角色名称 <span style="color:var(--danger)">*</span></label>
+                    <input class="input" value="管理员">
+                </div>
+                <div class="form-field">
+                    <label>图标</label>
+                    <div style="display:flex;gap:6px;height:32px;align-items:center">
+                        <span style="width:32px;height:32px;border-radius:6px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center"><svg class="ico"><use href="icons.svg#shield"/></svg></span>
+                        <span style="width:32px;height:32px;border-radius:6px;border:1px solid var(--border);color:var(--text3);display:flex;align-items:center;justify-content:center"><svg class="ico"><use href="icons.svg#monitor"/></svg></span>
+                        <span style="width:32px;height:32px;border-radius:6px;border:1px solid var(--border);color:var(--text3);display:flex;align-items:center;justify-content:center"><svg class="ico"><use href="icons.svg#user"/></svg></span>
+                        <span style="width:32px;height:32px;border-radius:6px;border:1px solid var(--border);color:var(--text3);display:flex;align-items:center;justify-content:center"><svg class="ico"><use href="icons.svg#cog"/></svg></span>
+                    </div>
+                </div>
+                <div class="form-field full">
+                    <label>描述</label>
+                    <input class="input" value="设备配置与系统管理">
+                </div>
+            </div>
+
+            <!-- 权限分配 -->
+            <div class="panel-head" style="border-top:1px solid #F0F0F0">
+                <h3>权限分配</h3>
+                <div style="display:flex;gap:6px">
+                    <button class="btn btn-flat" style="height:26px;font-size:12px">全选</button>
+                    <button class="btn btn-flat" style="height:26px;font-size:12px">全不选</button>
+                </div>
+            </div>
+
+            <div class="perm-section">
+                <div class="perm-group-title"><svg class="ico"><use href="icons.svg#chart"/></svg>首页与监控</div>
+                <div class="perm-grid">
+                    <div class="perm-item"><span class="cb checked"><svg class="ico"><use href="icons.svg#check"/></svg></span><span>首页</span><span class="perm-code">dashboard:view</span></div>
+                    <div class="perm-item"><span class="cb checked"><svg class="ico"><use href="icons.svg#check"/></svg></span><span>实时监控</span><span class="perm-code">data:realtime</span></div>
+                    <div class="perm-item"><span class="cb checked"><svg class="ico"><use href="icons.svg#check"/></svg></span><span>历史数据</span><span class="perm-code">data:history</span></div>
+                    <div class="perm-item"><span class="cb checked"><svg class="ico"><use href="icons.svg#check"/></svg></span><span>告警确认</span><span class="perm-code">alarm:ack</span></div>
+                </div>
+            </div>
+            <div class="perm-section">
+                <div class="perm-group-title"><svg class="ico"><use href="icons.svg#devices"/></svg>设备管理</div>
+                <div class="perm-grid">
+                    <div class="perm-item"><span class="cb checked"><svg class="ico"><use href="icons.svg#check"/></svg></span><span>设备管理（含设备类型 / 所有设备）</span><span class="perm-code">device:manage</span></div>
+                </div>
+            </div>
+            <div class="perm-section">
+                <div class="perm-group-title"><svg class="ico"><use href="icons.svg#tune"/></svg>信号管理</div>
+                <div class="perm-grid">
+                    <div class="perm-item"><span class="cb checked"><svg class="ico"><use href="icons.svg#check"/></svg></span><span>信号管理（含信号分组 / 所有信号）</span><span class="perm-code">signal:manage</span></div>
+                </div>
+            </div>
+            <div class="perm-section">
+                <div class="perm-group-title"><svg class="ico"><use href="icons.svg#cog"/></svg>系统设置</div>
+                <div class="perm-grid">
+                    <div class="perm-item"><span class="cb checked"><svg class="ico"><use href="icons.svg#check"/></svg></span><span>用户管理</span><span class="perm-code">user:manage</span></div>
+                    <div class="perm-item"><span class="cb checked"><svg class="ico"><use href="icons.svg#check"/></svg></span><span>角色管理</span><span class="perm-code">system:manage</span></div>
+                </div>
+            </div>
+
+            <div class="panel-foot">
+                <button class="btn btn-flat">取消</button>
+                <button class="btn btn-primary"><svg class="ico"><use href="icons.svg#save"/></svg>保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部未保存状态栏 -->
+    <div class="unsaved-bar">
+        <span class="last-saved">尚未保存</span>
+        <span class="unsaved"><svg class="ico"><use href="icons.svg#alert"/></svg>1 项未保存</span>
+    </div>
+</div>
+</body>
+</html>

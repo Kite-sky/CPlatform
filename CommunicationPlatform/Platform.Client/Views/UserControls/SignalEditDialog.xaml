@@ -1,0 +1,357 @@
+<UserControl
+    x:Class="Platform.Client.Views.UserControls.SignalEditDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:prism="http://prismlibrary.com/"
+    Width="608"
+    Height="600"
+    d:DesignHeight="600"
+    d:DesignWidth="608"
+    prism:Dialog.WindowStyle="{StaticResource FramelessDialogStyle}"
+    Focusable="True"
+    mc:Ignorable="d">
+    <!--  编辑信号弹窗内容，由 Prism DialogService 用 DialogWindow 承载  -->
+    <UserControl.InputBindings>
+        <KeyBinding Key="Escape" Command="{Binding RequestCloseCommand}" />
+    </UserControl.InputBindings>
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="DialogPrimaryBrush" Color="#6750A4" />
+        <SolidColorBrush x:Key="DialogLabelBrush" Color="#757575" />
+
+        <!--  字段标题  -->
+        <Style x:Key="FieldLabelStyle" TargetType="{x:Type TextBlock}">
+            <Setter Property="Margin" Value="0,0,0,4" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{StaticResource DialogLabelBrush}" />
+        </Style>
+
+        <!--  输入框：与设计稿一致的描边风格  -->
+        <Style
+            x:Key="FieldTextBoxStyle"
+            BasedOn="{StaticResource MaterialDesignOutlinedTextBox}"
+            TargetType="{x:Type TextBox}">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Padding" Value="10,0" />
+        </Style>
+
+        <Style
+            x:Key="FieldComboBoxStyle"
+            BasedOn="{StaticResource MaterialDesignOutlinedComboBox}"
+            TargetType="{x:Type ComboBox}">
+            <Setter Property="Height" Value="36" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Padding" Value="10,0" />
+        </Style>
+
+        <!--  R / RW 两段式单选  -->
+        <Style x:Key="SegmentRadioStyle" TargetType="{x:Type RadioButton}">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type RadioButton}">
+                        <Border
+                            x:Name="Segment"
+                            MinWidth="52"
+                            Padding="14,7"
+                            Background="Transparent"
+                            CornerRadius="8">
+                            <TextBlock
+                                x:Name="SegmentText"
+                                HorizontalAlignment="Center"
+                                FontSize="13"
+                                Foreground="#616161"
+                                Text="{TemplateBinding Content}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Segment" Property="Background" Value="#EAE4F4" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Segment" Property="Background" Value="{StaticResource DialogPrimaryBrush}" />
+                                <Setter TargetName="SegmentText" Property="Foreground" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <!--  外边距留给卡片阴影  -->
+    <materialDesign:Card
+        Width="560"
+        Margin="24"
+        Padding="24,20,24,20"
+        materialDesign:ElevationAssist.Elevation="Dp8"
+        UniformCornerRadius="12">
+        <Grid RowDefinitions="Auto,*,Auto,Auto">
+            <!--  头部  -->
+            <Grid Grid.Row="0" Margin="0,0,0,12">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock
+                        FontSize="19"
+                        FontWeight="SemiBold"
+                        Foreground="#212121"
+                        Text="编辑信号" />
+                    <TextBlock
+                        Margin="0,3,0,0"
+                        FontSize="12"
+                        Foreground="#8A8A8A"
+                        Text="{Binding DeviceContext}" />
+                </StackPanel>
+                <Button
+                    Width="28"
+                    Height="28"
+                    Padding="0"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Top"
+                    Command="{Binding RequestCloseCommand}"
+                    Style="{StaticResource MaterialDesignIconButton}"
+                    ToolTip="关闭">
+                    <materialDesign:PackIcon
+                        Width="16"
+                        Height="16"
+                        Foreground="#757575"
+                        Kind="Close" />
+                </Button>
+            </Grid>
+
+            <!--  表单  -->
+            <Grid Grid.Row="1" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                <StackPanel Grid.Row="0" Margin="0,0,0,10">
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="信号编码" />
+                            <TextBox Style="{StaticResource FieldTextBoxStyle}" Text="{Binding Code, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="寄存器地址" />
+                            <TextBox Style="{StaticResource FieldTextBoxStyle}" Text="{Binding Address, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Margin="0,0,0,10">
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="信号名称" />
+                            <TextBox Style="{StaticResource FieldTextBoxStyle}" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="单位" />
+                            <TextBox Style="{StaticResource FieldTextBoxStyle}" Text="{Binding Unit, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Margin="0,0,0,10">
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="分组" />
+                            <ComboBox
+                                IsEditable="False"
+                                ItemsSource="{Binding Groups}"
+                                SelectedItem="{Binding Group}"
+                                Style="{StaticResource FieldComboBoxStyle}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="量程" />
+                            <TextBox
+                                Style="{StaticResource FieldTextBoxStyle}"
+                                Text="{Binding Range, UpdateSourceTrigger=PropertyChanged}"
+                                ToolTip="格式：最小值~最大值，例如 0~60" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <StackPanel Grid.Row="3" Margin="0,0,0,10">
+                    <Grid ColumnDefinitions="*,12,*">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="数据类型" />
+                            <ComboBox
+                                IsEditable="False"
+                                ItemsSource="{Binding DataTypes}"
+                                SelectedItem="{Binding DataType}"
+                                Style="{StaticResource FieldComboBoxStyle}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Style="{StaticResource FieldLabelStyle}" Text="报警范围" />
+                            <TextBox
+                                Style="{StaticResource FieldTextBoxStyle}"
+                                Text="{Binding AlarmRange, UpdateSourceTrigger=PropertyChanged}"
+                                ToolTip="格式：最小值~最大值，无报警可填 —" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <!--  采样周期 + 读写权限 + 启用  -->
+                <Grid
+                    Grid.Row="4"
+                    Margin="0,0,0,10"
+                    ColumnDefinitions="*,Auto,Auto">
+                    <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="采样周期" />
+                        <ComboBox
+                            IsEditable="False"
+                            ItemsSource="{Binding Samplings}"
+                            SelectedItem="{Binding Sampling}"
+                            Style="{StaticResource FieldComboBoxStyle}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="0,0,24,0">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="读写权限" />
+                        <Border
+                            Height="36"
+                            Background="#F1EDF7"
+                            CornerRadius="8">
+                            <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                                <RadioButton
+                                    Content="R"
+                                    GroupName="SignalAccess"
+                                    IsChecked="{Binding IsReadOnly}"
+                                    Style="{StaticResource SegmentRadioStyle}" />
+                                <RadioButton
+                                    Content="RW"
+                                    GroupName="SignalAccess"
+                                    IsChecked="{Binding IsReadWrite}"
+                                    Style="{StaticResource SegmentRadioStyle}" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Style="{StaticResource FieldLabelStyle}" Text="启用" />
+                        <StackPanel
+                            Height="36"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+                            <ToggleButton
+                                VerticalAlignment="Center"
+                                IsChecked="{Binding IsEnabled}"
+                                Style="{StaticResource MaterialDesignSwitchToggleButton}" />
+                            <TextBlock
+                                Margin="8,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="13"
+                                Foreground="#424242"
+                                Text="{Binding EnabledText}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+                <!--  备注  -->
+                <StackPanel Grid.Row="5">
+                    <TextBlock Style="{StaticResource FieldLabelStyle}" Text="备注" />
+                    <TextBox
+                        Height="64"
+                        Padding="10,8"
+                        VerticalContentAlignment="Top"
+                        AcceptsReturn="True"
+                        FontSize="13"
+                        Style="{StaticResource FieldTextBoxStyle}"
+                        Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}"
+                        TextWrapping="Wrap"
+                        VerticalScrollBarVisibility="Auto" />
+                </StackPanel>
+            </Grid>
+
+            <!--  校验提示  -->
+            <TextBlock
+                Grid.Row="2"
+                Margin="0,4,0,0"
+                FontSize="12"
+                Foreground="#D32F2F"
+                Text="{Binding ErrorMessage}"
+                TextWrapping="Wrap">
+                <TextBlock.Style>
+                    <Style TargetType="{x:Type TextBlock}">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding HasError}" Value="True">
+                                <Setter Property="Visibility" Value="Visible" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+
+            <!--  底部：默认操作 / 放弃确认  -->
+            <Grid Grid.Row="3" Margin="0,10,0,0">
+                <Border
+                    Padding="12,8"
+                    Background="#FFF4E5"
+                    BorderBrush="#FFE0B2"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <Border.Style>
+                        <Style TargetType="{x:Type Border}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsConfirmingDiscard}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <Grid>
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            Foreground="#8D4B00"
+                            Text="有未保存的修改，确定放弃？" />
+                        <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                            <Button
+                                Height="30"
+                                MinWidth="76"
+                                Command="{Binding KeepEditingCommand}"
+                                Content="继续编辑"
+                                Style="{DynamicResource MaterialDesignFlatButton}" />
+                            <Button
+                                Height="30"
+                                MinWidth="76"
+                                Margin="8,0,0,0"
+                                Command="{Binding DiscardCommand}"
+                                Content="放弃修改"
+                                Foreground="#D32F2F"
+                                Style="{DynamicResource MaterialDesignFlatButton}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
+                    <StackPanel.Style>
+                        <Style TargetType="{x:Type StackPanel}">
+                            <Setter Property="Visibility" Value="Visible" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsConfirmingDiscard}" Value="True">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <Button
+                        Height="36"
+                        MinWidth="88"
+                        Command="{Binding RequestCloseCommand}"
+                        Content="取消"
+                        Foreground="{StaticResource DialogPrimaryBrush}"
+                        Style="{DynamicResource MaterialDesignOutlinedButton}" />
+                    <Button
+                        Height="36"
+                        MinWidth="88"
+                        Margin="12,0,0,0"
+                        Command="{Binding SaveCommand}"
+                        Content="增加"
+                        Style="{DynamicResource MaterialDesignRaisedButton}" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </materialDesign:Card>
+</UserControl>

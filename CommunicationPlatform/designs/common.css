@@ -1,0 +1,223 @@
+/* ===== 设计稿：复刻 Platform.Client WPF MaterialDesign 视觉规范 ===== */
+:root {
+    --primary: #673AB7;          /* 主题紫（主色按钮、选中、主操作） */
+    --primary-light: #6750A4;    /* 次紫（图标、悬停文字） */
+    --hover: #F3EFFA;            /* 悬停浅紫底 */
+    --pressed: #E8E1F5;
+    --bg: #F3F5F9;               /* 内容区背景 */
+    --border: #E0E0E0;
+    --border2: #E4E4EC;
+    --text: #212121;
+    --text2: #424242;
+    --text3: #616161;
+    --text4: #757575;
+    --text5: #9E9E9E;
+    --orange: #EF6C00;           /* 未保存提示橙 */
+    --danger: #E53935;           /* 删除红 */
+    --green: #4CAF50;            /* 启用 / 在线 */
+    --amber: #FF9800;            /* 停用 / 告警 */
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    background: #fff;
+}
+
+/* ---------- 顶部应用栏 ---------- */
+.topbar {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border-bottom: 1px solid var(--border2);
+    padding: 0 12px;
+}
+.brand { display: flex; align-items: center; gap: 8px; }
+.app-icon {
+    width: 20px; height: 20px; border-radius: 5px;
+    background: linear-gradient(135deg, #7E57C2, #5E35B1);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+}
+.app-icon .ico { width: 12px; height: 12px; stroke-width: 2.5; }
+.title { font-size: 13px; font-weight: 600; color: var(--primary-light); }
+.sep { width: 1px; height: 16px; background: #E8E8E8; margin: 0 12px; }
+
+.menu { display: flex; gap: 2px; flex: 1; }
+.menu-item {
+    padding: 6px 12px; border-radius: 4px; font-size: 13px; color: var(--text2);
+    display: flex; align-items: center; gap: 6px; user-select: none;
+}
+.menu-item:hover { background: var(--hover); color: var(--primary-light); }
+.menu-item.active { color: var(--primary); font-weight: 600; background: var(--hover); }
+.menu-item .caret { opacity: .6; }
+
+.topbar-right { display: flex; align-items: center; gap: 6px; }
+.user-chip {
+    display: flex; align-items: center; gap: 6px; padding: 4px 8px;
+    border-radius: 6px; color: var(--text3); font-size: 12px;
+}
+.user-chip:hover { background: var(--hover); }
+.win-ctrls { display: flex; gap: 1px; margin-left: 8px; }
+.win-btn {
+    width: 34px; height: 28px; display: flex; align-items: center; justify-content: center;
+    border-radius: 4px; color: var(--text3);
+}
+.win-btn:hover { background: var(--hover); }
+.win-btn.close:hover { background: #E53935; color: #fff; }
+
+/* ---------- 内容区 ---------- */
+.content { background: var(--bg); padding: 16px; min-height: calc(100vh - 40px); }
+
+.card {
+    background: #fff; border-radius: 8px; padding: 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04);
+}
+
+.query-form { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.field { display: flex; flex-direction: column; gap: 3px; }
+.field label { font-size: 12px; color: var(--text4); }
+.input, .select {
+    height: 32px; border: 1px solid var(--border); border-radius: 4px;
+    padding: 0 10px; font-size: 13px; background: #fff; color: var(--text);
+    font-family: inherit; width: 200px;
+}
+.select {
+    appearance: none; padding-right: 28px;
+    background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239E9E9E' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>") no-repeat right 10px center;
+}
+.input:focus, .select:focus { outline: none; border-color: var(--primary); }
+.spacer { flex: 1; }
+
+/* ---------- 按钮 ---------- */
+.btn {
+    height: 32px; padding: 0 14px; border-radius: 4px; font-size: 13px; border: none;
+    display: inline-flex; align-items: center; gap: 6px; font-family: inherit; cursor: default;
+}
+.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 1px 2px rgba(103,58,183,.3); }
+.btn-primary:hover { background: #5E35B1; }
+.btn-flat { background: transparent; color: var(--text2); }
+.btn-flat:hover { background: var(--hover); color: var(--primary-light); }
+.btn-flat.danger { color: var(--danger); }
+.btn-flat.danger:hover { background: #FDECEA; color: var(--danger); }
+.icon-btn {
+    width: 32px; height: 32px; padding: 0; border-radius: 4px; background: transparent;
+    border: none; color: var(--text3); display: inline-flex; align-items: center; justify-content: center;
+}
+.icon-btn:hover { background: var(--hover); color: var(--primary-light); }
+
+.ico {
+    width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round; display: inline-block; vertical-align: middle;
+}
+
+/* ---------- 表格卡片 ---------- */
+.grid-card {
+    background: #fff; border-radius: 8px; margin-top: 12px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04);
+    display: flex; flex-direction: column;
+}
+.grid-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; border-bottom: 1px solid #F0F0F0;
+}
+.grid-toolbar .left, .grid-toolbar .right { display: flex; align-items: center; gap: 6px; }
+
+table.grid { width: 100%; border-collapse: collapse; font-size: 13px; }
+.grid th {
+    background: #FAFAFA; color: var(--text3); font-weight: 600; padding: 10px 8px;
+    text-align: center; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.grid td { padding: 10px 8px; text-align: center; border-bottom: 1px solid #F0F0F0; color: var(--text); }
+.grid tr:hover td { background: #FAFAFA; }
+.col-check { width: 44px; }
+.col-action { width: 140px; }
+
+.tag { display: inline-block; padding: 2px 12px; border-radius: 10px; font-size: 12px; color: #fff; line-height: 1.6; }
+.tag.green { background: var(--green); }
+.tag.amber { background: var(--amber); }
+.tag.gray { background: #9E9E9E; }
+.tag.purple { background: var(--primary); }
+
+.pager {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 16px; border-top: 1px solid #F0F0F0; color: var(--text4); font-size: 12px;
+}
+.pager .pages { display: flex; gap: 4px; align-items: center; }
+.page-btn {
+    min-width: 28px; height: 28px; border-radius: 4px; display: inline-flex;
+    align-items: center; justify-content: center; border: 1px solid var(--border); background: #fff; color: var(--text3);
+}
+.page-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ---------- 底部未保存状态栏 ---------- */
+.unsaved-bar { margin: 8px 4px 0; display: flex; align-items: center; gap: 16px; font-size: 12px; }
+.last-saved { color: var(--text4); }
+.unsaved { display: inline-flex; align-items: center; gap: 4px; color: var(--orange); font-weight: 500; }
+.unsaved .ico { width: 14px; height: 14px; }
+
+/* ---------- 复选框 ---------- */
+.cb {
+    width: 16px; height: 16px; border: 1px solid #BDBDBD; border-radius: 3px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff;
+}
+.cb.checked { background: var(--primary); border-color: var(--primary); color: #fff; }
+.cb .ico { width: 12px; height: 12px; stroke-width: 3; }
+
+/* ---------- 角色管理：主从布局 ---------- */
+.two-col { display: grid; grid-template-columns: 300px 1fr; gap: 12px; margin-top: 12px; align-items: start; }
+.panel {
+    background: #fff; border-radius: 8px; overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 1px 3px rgba(0,0,0,.04);
+    display: flex; flex-direction: column;
+}
+.panel-head {
+    padding: 12px 16px; border-bottom: 1px solid #F0F0F0;
+    display: flex; align-items: center; justify-content: space-between;
+}
+.panel-head h3 { margin: 0; font-size: 14px; color: var(--text2); font-weight: 600; }
+
+.role-list { padding: 8px; }
+.role-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 6px;
+    border-left: 3px solid transparent;
+}
+.role-item:hover { background: var(--hover); }
+.role-item.selected { background: var(--hover); border-left-color: var(--primary); }
+.role-ico {
+    width: 34px; height: 34px; border-radius: 8px; background: var(--hover); color: var(--primary);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.role-ico .ico { width: 18px; height: 18px; }
+.role-meta { flex: 1; min-width: 0; }
+.role-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.role-desc { font-size: 12px; color: var(--text4); margin-top: 2px; }
+.role-count { font-size: 11px; color: var(--primary-light); background: var(--hover); padding: 2px 8px; border-radius: 10px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 16px; }
+.form-field { display: flex; flex-direction: column; gap: 4px; }
+.form-field label { font-size: 12px; color: var(--text4); }
+.form-field.full { grid-column: 1 / -1; }
+.form-field .input, .form-field .select { width: 100%; }
+
+.perm-section { padding: 14px 16px; border-top: 1px solid #F0F0F0; }
+.perm-section:first-of-type { border-top: none; }
+.perm-group-title { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.perm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 16px; }
+.perm-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 4px; }
+.perm-item:hover { background: #FAFAFA; }
+.perm-code { font-size: 11px; color: var(--text5); margin-left: auto; font-family: Consolas, "Courier New", monospace; }
+
+.panel-foot { padding: 12px 16px; border-top: 1px solid #F0F0F0; display: flex; justify-content: flex-end; gap: 8px; }
+
+/* ---------- 模态弹窗 ---------- */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; }
+.dialog { background: #fff; border-radius: 8px; width: 520px; box-shadow: 0 8px 30px rgba(0,0,0,.25); overflow: hidden; }
+.dialog-head { padding: 14px 18px; border-bottom: 1px solid #F0F0F0; display: flex; align-items: center; justify-content: space-between; }
+.dialog-head h3 { margin: 0; font-size: 15px; color: var(--text); font-weight: 600; }
+.dialog-body { padding: 18px; }
+.dialog-foot { padding: 12px 18px; border-top: 1px solid #F0F0F0; display: flex; justify-content: flex-end; gap: 8px; }

@@ -1,0 +1,44 @@
+﻿<UserControl
+    x:Class="Platform.Wpf.SearchComboBox"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Platform.Wpf"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    x:Name="Root"
+    Width="250"
+    Height="50"
+    mc:Ignorable="d">
+    <Grid Margin="5" ColumnDefinitions="Auto,*">
+        <TextBlock
+            x:Name="PART_Label"
+            Grid.Column="0"
+            Margin="0,0,10,0"
+            VerticalAlignment="Center"
+            FontSize="16" />
+        <Grid Grid.Column="1">
+            <!--  占位符（自动显示/隐藏）  -->
+            <TextBlock
+                x:Name="PlaceholderBlock"
+                Margin="8,0,0,0"
+                VerticalAlignment="Center"
+                FontSize="16"
+                Foreground="#999999"
+                IsHitTestVisible="False"
+                Text="{Binding Placeholder, ElementName=Root}" />
+            <ComboBox
+                x:Name="PART_ComboBox"
+                VerticalAlignment="Center"
+                Background="Transparent"
+                BorderThickness="1"
+                FontSize="16"
+                SelectedItem="{Binding SelectedEnum, ElementName=Root, Mode=TwoWay}">
+                <ComboBox.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="4" />
+                    </Style>
+                </ComboBox.Resources>
+            </ComboBox>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,55 @@
+/* ===== 角色管理 v2 + 编辑权限弹窗（参考上传的树状权限样式） ===== */
+
+/* ---------- 编辑权限弹窗 ---------- */
+.perm-dialog {
+    background: #fff; border-radius: 8px; width: 460px;
+    box-shadow: 0 10px 36px rgba(0,0,0,.22); overflow: hidden;
+}
+.perm-dialog-head {
+    padding: 14px 16px; border-bottom: 1px solid #F0F0F0;
+    display: flex; align-items: center; justify-content: space-between;
+}
+.perm-dialog-head h3 { margin: 0; font-size: 15px; color: var(--text); font-weight: 600; }
+.perm-dialog-head .close {
+    width: 26px; height: 26px; border-radius: 4px; display: flex;
+    align-items: center; justify-content: center; color: var(--text5);
+}
+.perm-dialog-head .close:hover { background: var(--hover); color: var(--text3); }
+
+.perm-tree { padding: 8px 0; max-height: 360px; overflow-y: auto; }
+.tree-row {
+    display: flex; align-items: center; gap: 8px; padding: 7px 12px;
+    border-radius: 4px; user-select: none;
+}
+.tree-row:hover { background: #F6F6F8; }
+/* 展开中的父节点高亮（参考图中展开行的浅色底） */
+.tree-row.parent-expanded { background: var(--hover); }
+.tree-toggle { width: 16px; height: 16px; display: inline-flex; align-items: center; justify-content: center; color: #9E9E9E; flex-shrink: 0; }
+.tree-toggle .ico { width: 12px; height: 12px; }
+.tree-toggle.empty { visibility: hidden; }
+.tree-label { font-size: 13px; color: var(--text); }
+
+/* 三态复选框 */
+.cb-tri {
+    width: 16px; height: 16px; border: 1px solid #BDBDBD; border-radius: 3px;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff;
+}
+.cb-tri.checked { background: var(--primary); border-color: var(--primary); color: #fff; }
+.cb-tri.indeterminate { background: var(--primary); border-color: var(--primary); color: #fff; }
+.cb-tri .ico { width: 11px; height: 11px; stroke-width: 3; }
+.cb-tri .dash { width: 8px; height: 2px; background: #fff; border-radius: 1px; }
+
+.tree-children { padding-left: 22px; }
+
+.perm-dialog-foot {
+    padding: 12px 16px; border-top: 1px solid #F0F0F0;
+    display: flex; justify-content: flex-end; gap: 8px;
+}
+
+/* ---------- 角色管理主页 v2 ---------- */
+.role-table td.name-cell { text-align: left; padding-left: 16px; }
+.role-table td.desc-cell { text-align: left; color: var(--text4); }
+.role-badge {
+    display: inline-block; padding: 2px 10px; border-radius: 10px; font-size: 12px;
+    background: var(--hover); color: var(--primary-light);
+}
